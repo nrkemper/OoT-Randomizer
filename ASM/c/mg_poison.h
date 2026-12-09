@@ -18,11 +18,25 @@
 #define MG_ATTACK_HIT_RATE_poison_hard      SECONDS_TO_FRAMES(15)
 
 /*
+    Critical Attack Rate Timers
+*/
+#define MG_ATTACK_HIT_RATE_poison_easy_crit     SECONDS_TO_FRAMES(15)
+#define MG_ATTACK_HIT_RATE_poison_medium_crit   SECONDS_TO_FRAMES(10)
+#define MG_ATTACK_HIT_RATE_poison_hard_crit     SECONDS_TO_FRAMES(10)
+
+/*
     Attack Damage
 */
-#define MG_ATTACK_DAMAGE_poison_easy    16//4
+#define MG_ATTACK_DAMAGE_poison_easy    4
 #define MG_ATTACK_DAMAGE_poison_medium  4
 #define MG_ATTACK_DAMAGE_poison_hard    8
+
+/*
+    Critical Attack Damage
+*/
+#define MG_ATTACK_DAMAGE_poison_easy_crit       8
+#define MG_ATTACK_DAMAGE_poison_medium_crit     8
+#define MG_ATTACK_DAMAGE_poison_hard_crit       16
 
 /*
     Critical Hit Percentages

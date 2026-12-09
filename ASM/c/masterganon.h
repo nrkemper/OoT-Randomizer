@@ -46,10 +46,18 @@
 /*
     SFX IDs
 */
-#define MG_SFX_ID_PHANTOM_GANON_LAUGH   0x30B0
+#define MG_SFX_ID_PHANTOM_GANON_LAUGH   (0x30B0|0x0800)
 #define MG_SFX_ID_GANON_LAUGH           (0x31C7|0x0800)
 #define MG_SFX_IF_IRON_KNUCKLE_WAKE_UP  (0x31C2|0x0800)
 
+/*
+    Damage Types
+*/
+#define MG_DAMAGE_TYPE_MINOR_ATTACK     0   //0 minor attack
+#define MG_DAMAGE_TYPE_BIG_ATTACK       1   //1 big attack. Knocks Link back
+#define MG_DAMAGE_TYPE_MINOR_ATTACK2    2   //2 minor attack. Knocks Link back
+#define MG_DAMAGE_TYPE_FREEZE           3   //3 freeze link
+#define MG_DAMAGE_TYPE_ELECTROCUTE      4   //4 electrocute Link
 
 typedef enum mg_difficulty_e {
     NONE,
@@ -78,6 +86,8 @@ typedef enum mg_attack_type_e {
     MG_ATTACK_REDUCE_DEFENSE,
     MG_ATTACK_INCREASE_MANA_USAGE
 }mg_attack_type_t ;
+#define MG_TOTAL_NUMBER_OF_ATTACKS  17  //set this to the total number of different attacks
+
 
 typedef enum mg_attack_state_e {
     MG_ATTACK_STATE_ATTACK_NOT_CHOSEN,
@@ -90,13 +100,13 @@ typedef struct mg_attack_s mg_attack_t;
 typedef struct mg_attack_s {
     mg_attack_type_t    type;
     mg_attack_state_t   state;
-    int32_t             begin_attack_timer;
+    int32_t             attack_start_timer;     //timer to begin attack
     uint16_t            duration;               //total duration of attack
     int16_t             time_remaining;         //time left in attack
-    uint16_t            rate;                   //rate attack happens
-    int16_t             next_hit_timer;         //timer for next 
-    uint8_t             damage;
-    uint8_t             crit_damage;
+    uint16_t            hit_rate;               //rate attack happens
+    int16_t             hit_timer;              //timer for next hit
+    uint8_t             damage;                 //Damage per hit
+    bool                critical_attack;        //whether the attack is critical
     bool                killed_link;
     void (*begin_attack)(mg_attack_t* attack);
     void (*update_attack)(mg_attack_t* attack);
@@ -115,6 +125,7 @@ mg_attack_state_t mg_get_state();
 mg_attack_type_t mg_get_current_attack_type();
 void mg_init();
 void mg_update();
+bool mg_is_critical_hit();
 
 
 #endif
