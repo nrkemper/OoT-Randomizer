@@ -692,7 +692,7 @@ static void draw_counts(z64_disp_buf_t* db, const counter_tile_info_t* info, uin
     uint8_t bright_alpha = color_product(WHITE.a, alpha);
 
     // Rupee
-    colorRGB8_t rupee_color = rupee_colors[info->wallet];
+    colorRGB16_t rupee_color = hud_get_rupee_colour(z64_file.wallet);
     gDPSetPrimColor(db->p++, 0, 0, rupee_color.r, rupee_color.g, rupee_color.b, bright_alpha);
     draw_square_sprite(db, &key_rupee_clock_sprite, 1, data[SLOT_RUPEES].pos, COUNTER_ICON_SIZE);
 

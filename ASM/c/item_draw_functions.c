@@ -4,6 +4,7 @@
 #include "item_draw_table.h"
 #include "sys_matrix.h"
 #include "rainbow.h"
+#include "hud_colors.h"
 
 typedef Gfx* (*append_setup_dl_fn)(Gfx* gfx, uint32_t dl_index);
 typedef void (*append_setup_dl_26_to_opa_fn)(z64_gfx_t* gfx);
@@ -595,9 +596,10 @@ void draw_gi_a_button(z64_game_t* game, uint32_t draw_id) {
     z64_gfx_t* gfx = game->common.gfx;
     colorRGBA8_t prim_color = item_draw_table[draw_id].args[1].color;
     if (CFG_CORRECT_MODEL_COLORS) {
-        prim_color.r = CFG_A_BUTTON_COLOR.r;
-        prim_color.g = CFG_A_BUTTON_COLOR.g;
-        prim_color.b = CFG_A_BUTTON_COLOR.b;
+        colorRGB16_t color = hud_get_button_colour(A_BUTTON);
+        prim_color.r = color.r;//CFG_A_BUTTON_COLOR.r;
+        prim_color.g = color.g;//CFG_A_BUTTON_COLOR.g;
+        prim_color.b = color.b;//CFG_A_BUTTON_COLOR.b;
     }
 
     append_setup_dl_25_to_xlu(gfx);
@@ -610,9 +612,10 @@ void draw_gi_c_button_vertical(z64_game_t* game, uint32_t draw_id) {
     z64_gfx_t* gfx = game->common.gfx;
     colorRGBA8_t prim_color = item_draw_table[draw_id].args[1].color;
     if (CFG_CORRECT_MODEL_COLORS) {
-        prim_color.r = CFG_C_BUTTON_COLOR.r;
-        prim_color.g = CFG_C_BUTTON_COLOR.g;
-        prim_color.b = CFG_C_BUTTON_COLOR.b;
+        colorRGB16_t color = hud_get_button_colour(C_BUTTON);
+        prim_color.r = color.r;//CFG_C_BUTTON_COLOR.r;
+        prim_color.g = color.g;//CFG_C_BUTTON_COLOR.g;
+        prim_color.b = color.b;//CFG_C_BUTTON_COLOR.b;
     }
 
     rotate_Z_sys_matrix(item_draw_table[draw_id].args[2].dlist*3.14f, 1);
@@ -627,9 +630,10 @@ void draw_gi_c_button_horizontal(z64_game_t* game, uint32_t draw_id) {
     z64_gfx_t* gfx = game->common.gfx;
     colorRGBA8_t prim_color = item_draw_table[draw_id].args[1].color;
     if (CFG_CORRECT_MODEL_COLORS) {
-        prim_color.r = CFG_C_BUTTON_COLOR.r;
-        prim_color.g = CFG_C_BUTTON_COLOR.g;
-        prim_color.b = CFG_C_BUTTON_COLOR.b;
+        colorRGB16_t color = hud_get_button_colour(C_BUTTON);
+        prim_color.r = color.r;//CFG_C_BUTTON_COLOR.r;
+        prim_color.g = color.g;//CFG_C_BUTTON_COLOR.g;
+        prim_color.b = color.b;//CFG_C_BUTTON_COLOR.b;
     }
 
     rotate_Z_sys_matrix(item_draw_table[draw_id].args[2].dlist*3.14f, 1);
@@ -732,9 +736,10 @@ void draw_gi_magic_meter(z64_game_t* game, uint32_t draw_id) {
     // Magic
     colorRGBA8_t prim_color = item_draw_table[draw_id].args[4].color;
     if (CFG_CORRECT_MODEL_COLORS) {
-        prim_color.r = CFG_MAGIC_COLOR.r;
-        prim_color.g = CFG_MAGIC_COLOR.g;
-        prim_color.b = CFG_MAGIC_COLOR.b;
+        colorRGB16_t color = hud_get_magic_colour();
+        prim_color.r = color.r;//CFG_MAGIC_COLOR.r;
+        prim_color.g = color.g;//CFG_MAGIC_COLOR.g;
+        prim_color.b = color.b;//CFG_MAGIC_COLOR.b;
     }
     colorRGBA8_t env_color = item_draw_table[draw_id].args[5].color;
 

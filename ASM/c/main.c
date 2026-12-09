@@ -24,6 +24,7 @@
 #include "debug.h"
 #include "inputviewer.h"
 #include "message.h"
+#include "masterganon.h"
 
 void Gameplay_InitSkybox(z64_game_t* globalCtx, int16_t skyboxId);
 
@@ -34,6 +35,8 @@ void c_init() {
     override_flags_init();
     models_init();
     init_textures();
+    init_hud_colors();
+    mg_init();
 #if DEBUG_MODE
     SKIP_N64_LOGO = 1;
 #endif
@@ -49,6 +52,7 @@ void before_game_state_update() {
     manage_music_changes();
     manage_uninvert_yaxis();
     display_misc_messages();
+    mg_update();
 #if DEBUG_MODE
     manage_debug_inputs();
 #endif
