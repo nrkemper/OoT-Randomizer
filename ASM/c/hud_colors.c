@@ -386,6 +386,8 @@ void hud_update_button_colours ()
 /*  Update Magic Color  */
 void hud_update_magic_colour ()
 {
+  //TODO: test if magic colour is working correctly
+  //TODO: remove comments if needed
   /*if(magic_colour.override)
     (*magic_colour.data) = magic_colour.override_colour;
   else
@@ -395,6 +397,7 @@ void hud_update_magic_colour ()
 /*  Update Rupee Colours  */
 void hud_update_rupee_colours()
 {
+  //TODO: remove comments once rupee_hud_colour is removed
   /*uint32_t wallet_type = z64_file.wallet;
 
   switch(wallet_type) {
@@ -1253,6 +1256,7 @@ void hud_reset_text_colour()
   cursor_colour.border_max.override = false;
 }
 
+/*  TODO: remove rupee_hud_color*/
 uint32_t rupee_hud_color() {
   colorRGB16_t current_color = hud_get_rupee_colour(z64_file.wallet);
   return (current_color.r << 24) +  (current_color.g << 16) +  (current_color.b << 8);

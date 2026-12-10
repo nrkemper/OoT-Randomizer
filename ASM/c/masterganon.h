@@ -3,7 +3,6 @@
 #pragma once
 
 #include <stdint.h>
-#include <string.h>
 #include "rng.h"
 
 #define MG_DEBUG                  //uncomment this to begin debug mode
@@ -87,9 +86,14 @@ typedef enum mg_attack_type_e {
     MG_ATTACK_DISABLE_ABILITY,
     MG_ATTACK_REDUCE_DAMAGE,
     MG_ATTACK_REDUCE_DEFENSE,
-    MG_ATTACK_INCREASE_MANA_USAGE
+    MG_ATTACK_INCREASE_MANA_USAGE,
+    MG_ATTACK_INSANE_MODE,
+    MG_ATTACK_CUCCO_ATTACK,
+    MG_ATTACK_DEADHAND_GRAB,
+    MG_ATTACK_CHANGE_AGE,
+    MG_ATTACK_RANDOMIZE_ENTRANCES
 }mg_attack_type_t ;
-#define MG_TOTAL_NUMBER_OF_ATTACKS  17  //set this to the total number of different attacks
+#define MG_TOTAL_NUMBER_OF_ATTACKS  22  //set this to the total number of different attacks
 
 
 typedef enum mg_attack_state_e {
@@ -129,6 +133,5 @@ mg_attack_type_t mg_get_current_attack_type();
 void mg_init();
 void mg_update();
 bool mg_is_critical_hit();
-
 
 #endif

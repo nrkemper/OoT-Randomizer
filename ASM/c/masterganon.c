@@ -90,7 +90,76 @@ void mg_choose_next_attack()
     mg_attack_type_t    chosen_attack = Seeded_Rand_Next() % MG_TOTAL_NUMBER_OF_ATTACKS;
 
     switch(chosen_attack) {
+        case MG_ATTACK_POISON:
+            mg_init_poison_attack(&ganon.current_attack);
+            break;
+
         case MG_ATTACK_FIREBALL:
+            break;
+
+        case MG_ATTACK_LIGHTNING:
+            break;
+
+        case MG_ATTACK_SANDSTORM:
+            break;
+
+        case MG_ATTACK_SPAWN_ENEMIES:
+            break;
+
+        case MG_ATTACK_STEAL_ITEMS:
+            break;
+
+        case MG_ATTACK_TOGGLE_FLAGS:
+            break;
+
+        case MG_ATTACK_FREEZE:
+            break;
+
+        case MG_ATTACK_BURN:
+            break;
+
+        case MG_ATTACK_GRAB:
+            break;
+
+        case MG_ATTACK_WARP:
+            break;
+
+        case MG_ATTACK_SLOW:
+            break;
+
+        case MG_ATTACK_MIND_CONTROL:
+            break;
+
+        case MG_ATTACK_DISABLE_ABILITY:
+            break;
+
+        case MG_ATTACK_REDUCE_DAMAGE:
+            break;
+
+        case MG_ATTACK_REDUCE_DEFENSE:
+            break;
+
+        case MG_ATTACK_INCREASE_MANA_USAGE:
+            break;
+
+        case MG_ATTACK_INSANE_MODE:
+            break;
+
+        case MG_ATTACK_CUCCO_ATTACK:
+            break;
+
+        case MG_ATTACK_DEADHAND_GRAB:
+            break;
+
+        case MG_ATTACK_CHANGE_AGE:
+            break;
+
+        case MG_ATTACK_RANDOMIZE_ENTRANCES:
+            break;
+
+        case MG_ATTACK_NONE:
+        default:
+            //Ignore
             break;
     }
 
