@@ -14,6 +14,7 @@ static void mg_end_attack();
 static void mg_reset_attack();
 static void mg_draw_debug();
 
+/*  Set Difficulty  */
 void mg_set_difficulty (mg_difficulty_t difficulty) {
     ganon.difficulty = difficulty;
 }
@@ -86,37 +87,11 @@ void mg_update() {
 /*  Choose Next Attack  */
 void mg_choose_next_attack()
 {
-    uint32_t        v = Seeded_Rand_Next() % 100;
+    mg_attack_type_t    chosen_attack = Seeded_Rand_Next() % MG_TOTAL_NUMBER_OF_ATTACKS;
 
-    if (v >= 0 &&
-        v < 5) {
-        //poison
-        mg_init_poison_attack(&ganon.current_attack);
-    }
-    else if (v >= 5 &&
-                v < 10) {
-        //fireball
-    } else if (v >= 10 &&
-                v < 15) {
-        //lightning
-    } else if (v >= 15 &&
-                v < 20) {
-        //sandstorm
-    } else if (v >= 20 &&
-                v < 25) {
-        //spawn enemies
-    } else if (v >= 25 &&
-                v < 30) {
-        //steal items
-    } else if (v >= 30 &&
-                v < 35) {
-        //toggle flags
-    } else if (v >= 35 &&
-                v < 40) {
-        //freeze Link
-    } else if (v >= 40 &&
-                v < 45) {
-        //burn Link
+    switch(chosen_attack) {
+        case MG_ATTACK_FIREBALL:
+            break;
     }
 
     ganon.current_attack.state = MG_ATTACK_STATE_ATTACK_CHOSEN;
@@ -251,6 +226,7 @@ void mg_draw_debug() {
     text_print(&z64_ctxt.gfx->overlay, buffer, 5, 80);*/
 }
 
+/*  Is Critical Hit */
 bool mg_is_critical_hit() {
 mg_difficulty_t difficulty = mg_get_difficulty();
     uint32_t    v, percent;

@@ -3,28 +3,6 @@
 #include "audio.h"
 #include "hud_colors.h"
 
-void mg_update_lighting(colorRGB16_t colour) 
-{
-    z64_game.lighting.ambient[0] = colour.r;
-    z64_game.lighting.ambient[1] = colour.g;
-    z64_game.lighting.ambient[2] = colour.b;
-    
-
-    z64_light_node_t*   light = z64_game.lighting.light_list;
-
-    while(light) {
-        light->light->lightn.light1.col[0] = colour.r;
-        light->light->lightn.light1.col[1] = colour.g;
-        light->light->lightn.light1.col[2] = colour.b;
-
-        
-        light->light->lightn.light2.col[0] = colour.r;
-        light->light->lightn.light2.col[1] = colour.g;
-        light->light->lightn.light2.col[2] = colour.b;
-        light = light->next;
-    }
-}
-
 void mg_poison_hit_link(mg_attack_t* attack)
 {
     uint8_t         damage, damage_type;
@@ -32,6 +10,7 @@ void mg_poison_hit_link(mg_attack_t* attack)
     mg_difficulty_t difficulty = mg_get_difficulty();
     
     if(critical_hit) {
+        PlaySFX(MG_SFX_ID_GANONDORF_RESTORE);
         switch(difficulty) {
             case EASY:
                 damage = MG_ATTACK_DAMAGE_poison_easy_crit;
@@ -76,6 +55,7 @@ void mg_poison_hit_link(mg_attack_t* attack)
     attack->hit_timer   = attack->hit_rate;
 }
 
+/*  Init Poison Attack  */
 void mg_init_poison_attack(mg_attack_t* attack)
 {
     mg_difficulty_t difficulty = mg_get_difficulty();
@@ -117,12 +97,21 @@ void mg_init_poison_attack(mg_attack_t* attack)
     }
 }
 
+/*  Begin Poison Attack */
 void mg_begin_poison_attack(mg_attack_t* attack)
 {
     colorRGB16_t    black = {0, 0, 0};
     colorRGB16_t    dark_grey = {0x10, 0x10, 0x10};
-    
-    z64_Audio_PlaySoundGeneral(MG_SFX_ID_PHANTOM_GANON_LAUGH, 
+    bool            critical_attack = attack->critical_attack;
+    uint16_t        sfx_id=0;
+
+    if(critical_attack) {
+        sfx_id = MG_SFX_ID_GANONDORF_LAUGH2;
+    } else {
+        sfx_id = MG_SFX_ID_GANONDORF_LAUGH;
+    }
+
+    z64_Audio_PlaySoundGeneral(sfx_id, 
                                 &z64_SfxDefaultPos, 
                                 4, 
                                 &z64_SfxDefaultFreqAndVolScale, 
@@ -146,22 +135,6 @@ void mg_update_poison_attack(mg_attack_t* attack)
 {
     uint16_t time_remaining = attack->time_remaining;
     uint16_t timer          = attack->hit_timer;
-    
-    /*
-        For testing
-    
-    */
-    colorRGB16_t colour;
-    colour.r = 0x8888;
-    colour.g= 0x0000;
-    colour.b = 0x8888;
-    mg_update_lighting(colour);
-
-    /*
-        End Testing
-    
-    */
-
 
     if (z64_link.common.health == 0) {
         attack->killed_link = true;
@@ -179,22 +152,34 @@ void mg_update_poison_attack(mg_attack_t* attack)
     else if (time_remaining <= 0) {
         attack->end_attack(attack);
     }
-    //check if Link's dead
 }
 
 void mg_end_poison_attack(mg_attack_t* attack)
 {
+    uint16_t    sfx_id=0;
+
     if (attack->killed_link) {
-        PlaySFX(MG_SFX_ID_GANON_LAUGH);
+        if(attack->critical_attack) {
+            sfx_id = MG_SFX_ID_GANONDORF_LAUGH;
+        } else {
+            sfx_id = MG_SFX_ID_GANONDORF_LAUGH2;
+        }
     }
     else {
-        z64_Audio_PlaySoundGeneral(MG_SFX_IF_IRON_KNUCKLE_WAKE_UP, 
-                                    &z64_SfxDefaultPos, 
-                                    4, 
-                                    &z64_SfxDefaultFreqAndVolScale, 
-                                    &z64_SfxDefaultFreqAndVolScale, 
-                                    &z64_SfxDefaultReverb);
+        if(attack->critical_attack) {
+            sfx_id = MG_SFX_ID_GANONDORF_GROAN;
+        } else {
+            sfx_id = MG_SFX_ID_IRON_KNUCKLE_WAKE_UP;
+        }
     }
+    
+    z64_Audio_PlaySoundGeneral(sfx_id, 
+                                &z64_SfxDefaultPos, 
+                                4, 
+                                &z64_SfxDefaultFreqAndVolScale, 
+                                &z64_SfxDefaultFreqAndVolScale, 
+                                &z64_SfxDefaultReverb);
+
     hud_reset_heart_colour(ALL_HEART_TYPES);
     hud_reset_button_colour(ALL_BUTTON_TYPES);
     hud_reset_magic_colour();

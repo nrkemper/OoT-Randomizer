@@ -46,9 +46,12 @@
 /*
     SFX IDs
 */
-#define MG_SFX_ID_PHANTOM_GANON_LAUGH   (0x30B0|0x0800)
-#define MG_SFX_ID_GANON_LAUGH           (0x31C7|0x0800)
-#define MG_SFX_IF_IRON_KNUCKLE_WAKE_UP  (0x31C2|0x0800)
+#define MG_SFX_ID_PHANTOM_GANON_LAUGH   (0x30B0|0x0800) //Creepy laugh
+#define MG_SFX_ID_GANONDORF_LAUGH       (0x31D6|0x0800) //Ganondorf cynical laugh
+#define MG_SFX_ID_GANONDORF_LAUGH2      (0x31C7|0x0800) //Ganondorf Maniacal Laughing
+#define MG_SFX_ID_GANONDORF_RESTORE     (0x31CF|0x0800) //Hearty HA! from Ganondorf when he recovers
+#define MG_SFX_ID_GANONDORF_GROAN       (0x31D5|0x0800) //Ganondorf angry groan
+#define MG_SFX_ID_IRON_KNUCKLE_WAKE_UP  (0x31C2|0x0800) //The groan when an iron knuckle wakes up
 
 /*
     Damage Types
