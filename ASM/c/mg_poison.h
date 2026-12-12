@@ -13,7 +13,7 @@
 /*
     Attack Hit Rate Timers
 */
-#define MG_ATTACK_HIT_RATE_poison_easy      SECONDS_TO_FRAMES(5)//20 TODO:fix this
+#define MG_ATTACK_HIT_RATE_poison_easy      SECONDS_TO_FRAMES(20)
 #define MG_ATTACK_HIT_RATE_poison_medium    SECONDS_TO_FRAMES(15)
 #define MG_ATTACK_HIT_RATE_poison_hard      SECONDS_TO_FRAMES(15)
 

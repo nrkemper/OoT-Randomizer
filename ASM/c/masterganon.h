@@ -14,13 +14,13 @@
     Next Attack Timers
 */
 #if defined(MG_DEBUG)
-#   define MG_NEXT_ATTACK_TIMER_easy_min       MINUTES_TO_FRAMES(1)//5
-#   define MG_NEXT_ATTACK_TIMER_easy_max       MINUTES_TO_FRAMES(2)//8
-#   define MG_NEXT_ATTACK_TIMER_easy_crit      MINUTES_TO_FRAMES(1)//3
+#   define MG_NEXT_ATTACK_TIMER_easy_min       MINUTES_TO_FRAMES(1)
+#   define MG_NEXT_ATTACK_TIMER_easy_max       MINUTES_TO_FRAMES(2)
+#   define MG_NEXT_ATTACK_TIMER_easy_crit      MINUTES_TO_FRAMES(1)
 #else
-#   define MG_NEXT_ATTACK_TIMER_easy_min       MINUTES_TO_FRAMES(5)//5
-#   define MG_NEXT_ATTACK_TIMER_easy_max       MINUTES_TO_FRAMES(8)//8
-#   define MG_NEXT_ATTACK_TIMER_easy_crit      MINUTES_TO_FRAMES(3)//3
+#   define MG_NEXT_ATTACK_TIMER_easy_min       MINUTES_TO_FRAMES(5)
+#   define MG_NEXT_ATTACK_TIMER_easy_max       MINUTES_TO_FRAMES(8)
+#   define MG_NEXT_ATTACK_TIMER_easy_crit      MINUTES_TO_FRAMES(3)
 #endif
 #define MG_NEXT_ATTACK_TIMER_medium_min     MINUTES_TO_FRAMES(3)
 #define MG_NEXT_ATTACK_TIMER_medium_max     MINUTES_TO_FRAMES(5)
