@@ -50,7 +50,7 @@ void mg_update() {
     mg_attack_state_t   state = ganon.current_attack.state;
 
 #if defined (MG_DEBUG)
-    mg_draw_debug();
+    //mg_draw_debug();
 #endif
 
     if (state == MG_ATTACK_STATE_ATTACK_IN_PROGRESS) {
@@ -77,6 +77,7 @@ void mg_update() {
     #if defined (MG_DEBUG_FORCE_POISON)
     void mg_choose_next_attack()
     {
+        mg_set_attack_is_critical();
         mg_init_poison_attack(&ganon.current_attack);
         ganon.current_attack.state = MG_ATTACK_STATE_ATTACK_CHOSEN;
     }
@@ -88,6 +89,7 @@ void mg_update() {
 void mg_choose_next_attack()
 {
     mg_attack_type_t    chosen_attack = Seeded_Rand_Next() % MG_TOTAL_NUMBER_OF_ATTACKS;
+    mg_set_attack_is_critical();
 
     switch(chosen_attack) {
         case MG_ATTACK_POISON:

@@ -84,7 +84,7 @@ void mg_update_poison_attack(mg_attack_t* attack) {
     uint16_t time_remaining = attack->time_remaining;
     uint16_t timer          = attack->hit_timer;
 
-    if (z64_link.common.health == 0) {
+    if (z64_file.energy <= 0) {
         attack->killed_link = true;
         attack->end_attack(attack);
     }
@@ -148,7 +148,7 @@ void mg_poison_hit_link(mg_attack_t* attack) {
     mg_difficulty_t difficulty = mg_get_difficulty();
     
     if(critical_hit) {
-        Audio_PlaySoundDelayed(MG_SFX_ID_GANONDORF_RESTORE, 3);
+        Audio_PlaySoundDelayed(MG_SFX_ID_GANONDORF_RESTORE, 2);
         switch(difficulty) {
             case EASY:
                 damage = MG_ATTACK_DAMAGE_poison_easy_crit;
