@@ -3,6 +3,13 @@
 
 #include <n64.h>
 
+/*
+    Time to Frame Conversion Macros
+*/
+#define OOT_FRAME_RATE  20
+#define SECONDS_TO_FRAMES(s)    (s * OOT_FRAME_RATE)
+#define MINUTES_TO_FRAMES(m)    (m * 60 * OOT_FRAME_RATE)
+
 #define array_size(a) (sizeof(a) / sizeof(a[0]))
 
 void heap_init();

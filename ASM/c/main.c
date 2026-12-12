@@ -25,12 +25,14 @@
 #include "inputviewer.h"
 #include "message.h"
 #include "masterganon.h"
+#include "audio.h"
 
 void Gameplay_InitSkybox(z64_game_t* globalCtx, int16_t skyboxId);
 
 void c_init() {
     heap_init();
     gfx_init();
+    Audio_InitAudioQueue();
     item_overrides_init();
     override_flags_init();
     models_init();
@@ -49,6 +51,7 @@ void before_game_state_update() {
     update_misc_colors();
     update_hud_colors();
     process_extern_ctxt();
+    Audio_UpdateAudioQueue();
     manage_music_changes();
     manage_uninvert_yaxis();
     display_misc_messages();
