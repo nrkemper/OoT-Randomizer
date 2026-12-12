@@ -1,6 +1,7 @@
 #include "audio.h"
 #include "z64.h"
 #include "util.h"
+#include "text.h"
 
 typedef struct sfx_node_s {
     uint16_t            sfx_id;
@@ -21,7 +22,7 @@ typedef struct sfx_queue_s {
 
 static sfx_queue_t      sfx_queue;
 
-static void Audio_QueueAudio(uint16_t sfx_id, uint16_t seconds);
+static void Audio_QueueAudio(uint16_t sfxId, void* pos, uint8_t token, float* freqScale, float* a4, uint8_t* reverbAdd, uint8_t seconds);
 static void Audio_RemoveAudioFromQueue(int i);
 
 /*  Init Audio Queue    */
@@ -33,9 +34,10 @@ void Audio_InitAudioQueue() {
 void Audio_UpdateAudioQueue() {
     uint8_t     i, num_nodes = sfx_queue.num_nodes;
     sfx_node_t* node_ptr;
+
     for(i=0; i<num_nodes; i++){
         node_ptr = &sfx_queue.nodes[i];
-        if(node_ptr->timer >= 0) {
+        if(node_ptr->timer > 0) {
             node_ptr->timer--;
         } else {
             z64_Audio_PlaySoundGeneral(node_ptr->sfx_id,
@@ -44,15 +46,17 @@ void Audio_UpdateAudioQueue() {
                                         node_ptr->freq_scale,
                                         node_ptr->a4,
                                         node_ptr->reverb_add);
+            Audio_RemoveAudioFromQueue(i);
         }
     }
 }
 
 /*  Play Sound Delayed  */
 void Audio_PlaySoundDelayed(uint16_t sfx_id, uint8_t seconds) {
-    Audio_QueueAudio(sfx_id, NULL, 0, NULL, NULL, NULL, seconds);
+    Audio_QueueAudio(sfx_id, &z64_SfxDefaultPos, 4, &z64_SfxDefaultFreqAndVolScale, &z64_SfxDefaultFreqAndVolScale, &z64_SfxDefaultReverb, seconds);
 }
 
+/*  Play Sound General Delayed  */
 void Audio_PlaySoundGeneralDelayed(uint16_t sfxId, void* pos, uint8_t token, float* freqScale, 
                                     float* a4, 
                                     uint8_t* reverbAdd, 
@@ -60,23 +64,28 @@ void Audio_PlaySoundGeneralDelayed(uint16_t sfxId, void* pos, uint8_t token, flo
     Audio_QueueAudio(sfxId, pos, token, freqScale, a4, reverbAdd, seconds);
 }
 
-void Audio_QueueAudio(uint16_t sfxId, 
-                        void* pos, 
-                        uint8_t token, 
-                        float* freqScale, 
-                        float* a4, 
-                        uint8_t* reverbAdd, 
+/*  Queue Audio */
+void Audio_QueueAudio(uint16_t sfxId, void* pos, uint8_t token, float* freqScale, float* a4, uint8_t* reverbAdd, 
                         uint8_t seconds) 
 {
     uint8_t     num_nodes = sfx_queue.num_nodes;
+    sfx_node_t* ptr;
+
     if(num_nodes >= SFX_AUDIO_QUEUE_MAX)
         return;
 
-    sfx_queue.nodes[num_nodes].sfx_id   = sfxId;
-    sfx_queue.nodes[num_nodes].timer    = SECONDS_TO_FRAMES(seconds);
+    ptr = &sfx_queue.nodes[num_nodes];
+    ptr->sfx_id     = sfxId;
+    ptr->pos        = pos;
+    ptr->token      = token;
+    ptr->freq_scale = freqScale;
+    ptr->a4         = a4;
+    ptr->reverb_add = reverbAdd;
+    ptr->timer      = SECONDS_TO_FRAMES(seconds);
     sfx_queue.num_nodes++;
 }
 
+/*  Remove Audio From Queue */
 void Audio_RemoveAudioFromQueue(int i) {
     uint8_t num_nodes = sfx_queue.num_nodes;
     if(i > num_nodes)

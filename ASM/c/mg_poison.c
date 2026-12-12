@@ -112,6 +112,13 @@ void mg_end_poison_attack(mg_attack_t* attack) {
         } else {
             sfx_id = MG_SFX_ID_GANONDORF_LAUGH2;
         }
+        Audio_PlaySoundGeneralDelayed(sfx_id, 
+                                    &z64_SfxDefaultPos, 
+                                    4, 
+                                    &z64_SfxDefaultFreqAndVolScale, 
+                                    &z64_SfxDefaultFreqAndVolScale, 
+                                    &z64_SfxDefaultReverb, 
+                                    5);
     }
     else {
         if(attack->critical_attack) {
@@ -119,15 +126,13 @@ void mg_end_poison_attack(mg_attack_t* attack) {
         } else {
             sfx_id = MG_SFX_ID_IRON_KNUCKLE_WAKE_UP;
         }
-    }
-    
-    Audio_PlaySoundGeneralDelayed(sfx_id, 
+        z64_Audio_PlaySoundGeneral(sfx_id, 
                                     &z64_SfxDefaultPos, 
                                     4, 
                                     &z64_SfxDefaultFreqAndVolScale, 
                                     &z64_SfxDefaultFreqAndVolScale, 
-                                    &z64_SfxDefaultReverb, 
-                                    10);
+                                    &z64_SfxDefaultReverb);
+    }
 
     hud_reset_heart_colour(ALL_HEART_TYPES);
     hud_reset_button_colour(ALL_BUTTON_TYPES);
@@ -143,7 +148,7 @@ void mg_poison_hit_link(mg_attack_t* attack) {
     mg_difficulty_t difficulty = mg_get_difficulty();
     
     if(critical_hit) {
-        Audio_PlaySoundDelayed(MG_SFX_ID_GANONDORF_RESTORE, 5);
+        Audio_PlaySoundDelayed(MG_SFX_ID_GANONDORF_RESTORE, 3);
         switch(difficulty) {
             case EASY:
                 damage = MG_ATTACK_DAMAGE_poison_easy_crit;
